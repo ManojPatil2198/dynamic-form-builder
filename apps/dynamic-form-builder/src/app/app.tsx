@@ -1,50 +1,39 @@
-import NxWelcome from './nx-welcome';
+// src/app/App.tsx
 
-import { Route, Routes, Link } from 'react-router-dom';
+import { Routes, Route, Navigate } from "react-router-dom";
 
-export function App() {
+import FormBuilderPage from "./pages/FormBuilderPage";
+import FormPreviewPage from "./pages/FormPreviewPage";
+import EditSubmissionPage from "./pages/EditSubmissionPage";
+import ViewPage from "./pages/ViewPage";
+import EditModePage from "./pages/EditModePage"; // ⭐ NEW PAGE
+
+
+export default function App() {
   return (
-    <div>
-      <NxWelcome title="@frontend/dynamic-form-builder" />
+    <>
 
-      {/* START: routes */}
-      {/* These routes and navigation have been generated for you */}
-      {/* Feel free to move and update them to fit your needs */}
-      <br />
-      <hr />
-      <br />
-      <div role="navigation">
-        <ul>
-          <li>
-            <Link to="/">Home</Link>
-          </li>
-          <li>
-            <Link to="/page-2">Page 2</Link>
-          </li>
-        </ul>
-      </div>
       <Routes>
-        <Route
-          path="/"
-          element={
-            <div>
-              This is the generated root route.{' '}
-              <Link to="/page-2">Click here for page 2.</Link>
-            </div>
-          }
-        />
-        <Route
-          path="/page-2"
-          element={
-            <div>
-              <Link to="/">Click here to go back to root page.</Link>
-            </div>
-          }
-        />
+        {/* Builder */}
+        <Route path="/" element={<FormBuilderPage />} />
+
+        {/* Preview */}
+        <Route path="/preview" element={<FormPreviewPage />} />
+
+        {/* View only page */}
+        <Route path="/view" element={<ViewPage />} />
+
+        {/* Edit Mode Page (new) */}
+        <Route path="/edit-mode" element={<EditModePage />} />
+
+        {/* All Edit / View / List of submissions */}
+        <Route path="/edit-submission" element={<EditSubmissionPage />} />
+        <Route path="/edit-submission/:id" element={<EditSubmissionPage />} />
+        <Route path="/edit-submission/:id/edit" element={<EditSubmissionPage />} />
+
+        {/* Fallback */}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-      {/* END: routes */}
-    </div>
+    </>
   );
 }
-
-export default App;

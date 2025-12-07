@@ -1,16 +1,19 @@
-import { StrictMode } from 'react';
-import { BrowserRouter } from 'react-router-dom';
-import * as ReactDOM from 'react-dom/client';
-import App from './app/app';
+// src/main.tsx
 
-const root = ReactDOM.createRoot(
-  document.getElementById('root') as HTMLElement
-);
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./app/app"; // ✅ FIXED PATH
 
-root.render(
-  <StrictMode>
+import { BrowserRouter } from "react-router-dom";
+import { FormBuilderProvider } from "./app/context/FormBuilderContext"; // ✅ FIXED PATH
+
+
+ReactDOM.createRoot(document.getElementById("root")!).render(
+  <React.StrictMode>
     <BrowserRouter>
-      <App />
+      <FormBuilderProvider>
+        <App />
+      </FormBuilderProvider>
     </BrowserRouter>
-  </StrictMode>
+  </React.StrictMode>
 );
