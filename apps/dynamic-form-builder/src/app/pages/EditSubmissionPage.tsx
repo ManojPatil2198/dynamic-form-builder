@@ -253,12 +253,23 @@ function EditSubmissionForm({ id }: { id: string }) {
             </div>
           ))}
 
-          <button
-            type="submit"
-            className="px-6 py-2 bg-blue-600 text-white rounded-lg"
-          >
-            Save Changes
-          </button>
+          <div className="flex items-center space-x-4 mt-6">
+            <button
+              type="submit"
+              className="px-6 py-2 bg-blue-600 text-white rounded-lg shadow"
+            >
+              Save Changes
+            </button>
+
+            <button
+              type="button"
+              onClick={() => navigate("/edit-submission")}
+              className="px-6 py-2 bg-gray-700 text-white rounded-lg shadow"
+            >
+              Cancel
+            </button>
+          </div>
+
         </form>
       </div>
     </div>

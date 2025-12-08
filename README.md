@@ -1,101 +1,75 @@
-# Frontend
+# Dynamic Form Builder
 
-<a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
+This project is a dynamic form builder application that allows users to create, preview, and manage forms with a drag-and-drop interface.
 
-✨ Your new, shiny [Nx workspace](https://nx.dev) is ready ✨.
+## Features
 
-[Learn more about this workspace setup and its capabilities](https://nx.dev/getting-started/tutorials/react-monorepo-tutorial?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects) or run `npx nx graph` to visually explore what was created. Now, let's get you up to speed!
+*   **Drag-and-Drop Form Building:** Easily create forms by dragging and dropping different field types onto the canvas.
+*   **Section and Row Management:** Organize your form with sections and rows. Reorder them with drag-and-drop.
+*   **Field Configuration:** Customize each field's label, placeholder, type, size, and validation rules.
+*   **Form Preview:** Preview the created form before saving.
+*   **Form Validation:** Utilizes `zod` for robust form validation.
+*   **Submission History:** View, edit, and delete previous form submissions.
+*   **PDF Export:** Export forms as PDF documents.
+*   **Routing:** Uses `react-router-dom` for navigating between different pages.
 
-## Run tasks
+## Components
 
-To run the dev server for your app, use:
+### Core Components
 
-```sh
-npx nx serve dynamic-form-builder
-```
+*   **`FormBuilderPage`**: The main page for building and managing forms.
+*   **`FormPreviewPage`**: Displays a preview of the form with validation.
+*   **`EditSubmissionPage`**: Allows users to view, edit, and delete form submissions.
+*   **`ViewPage`**: A read-only view of the form with the latest submission data.
+*   **`EditModePage`**: A page for editing the form with the latest submission data pre-filled.
 
-To create a production bundle:
+### Form Builder Components
 
-```sh
-npx nx build dynamic-form-builder
-```
+*   **`Canvas`**: The main area where the user builds the form using drag-and-drop.
+*   **`FieldPanel`**: A configuration panel for the selected field.
+*   **`SectionPanel`**: A panel for adding, deleting, and reordering sections.
+*   **`Navbar`**: The navigation bar at the top of the page.
 
-To see all available targets to run for a project, run:
+## Getting Started
 
-```sh
-npx nx show project dynamic-form-builder
-```
+To get a local copy up and running, follow these simple steps.
 
-These targets are either [inferred automatically](https://nx.dev/concepts/inferred-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or defined in the `project.json` or `package.json` files.
+### Prerequisites
 
-[More about running tasks in the docs &raquo;](https://nx.dev/features/run-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+*   Node.js and npm (or yarn/pnpm)
 
-## Add new projects
+### Installation
 
-While you could add new projects to your workspace manually, you might want to leverage [Nx plugins](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) and their [code generation](https://nx.dev/features/generate-code?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) feature.
+1.  Clone the repo
+    ```sh
+    git clone https://your-repository-url.com
+    ```
+2.  Navigate to the `frontend` directory
+    ```sh
+    cd frontend
+    ```
+3.  Install NPM packages
+    ```sh
+    npm install
+    ```
 
-Use the plugin's generator to create new projects.
+### Running the Application
 
-To generate a new application, use:
+1.  Navigate to the `frontend` directory.
+2.  Run the development server:
+    ```sh
+    npm run dev
+    ```
+    This will start the application on `http://localhost:4200`.
 
-```sh
-npx nx g @nx/react:app demo
-```
+## Technologies Used
 
-To generate a new library, use:
-
-```sh
-npx nx g @nx/react:lib mylib
-```
-
-You can use `npx nx list` to get a list of installed plugins. Then, run `npx nx list <plugin-name>` to learn about more specific capabilities of a particular plugin. Alternatively, [install Nx Console](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) to browse plugins and generators in your IDE.
-
-[Learn more about Nx plugins &raquo;](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) | [Browse the plugin registry &raquo;](https://nx.dev/plugin-registry?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Set up CI!
-
-### Step 1
-
-To connect to Nx Cloud, run the following command:
-
-```sh
-npx nx connect
-```
-
-Connecting to Nx Cloud ensures a [fast and scalable CI](https://nx.dev/ci/intro/why-nx-cloud?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) pipeline. It includes features such as:
-
-- [Remote caching](https://nx.dev/ci/features/remote-cache?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task distribution across multiple machines](https://nx.dev/ci/features/distribute-task-execution?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Automated e2e test splitting](https://nx.dev/ci/features/split-e2e-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task flakiness detection and rerunning](https://nx.dev/ci/features/flaky-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-### Step 2
-
-Use the following command to configure a CI workflow for your workspace:
-
-```sh
-npx nx g ci-workflow
-```
-
-[Learn more about Nx on CI](https://nx.dev/ci/intro/ci-with-nx#ready-get-started-with-your-provider?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Install Nx Console
-
-Nx Console is an editor extension that enriches your developer experience. It lets you run tasks, generate code, and improves code autocompletion in your IDE. It is available for VSCode and IntelliJ.
-
-[Install Nx Console &raquo;](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Useful links
-
-Learn more:
-
-- [Learn more about this workspace setup](https://nx.dev/getting-started/tutorials/react-monorepo-tutorial?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects)
-- [Learn about Nx on CI](https://nx.dev/ci/intro/ci-with-nx?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Releasing Packages with Nx release](https://nx.dev/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [What are Nx plugins?](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-And join the Nx community:
-- [Discord](https://go.nx.dev/community)
-- [Follow us on X](https://twitter.com/nxdevtools) or [LinkedIn](https://www.linkedin.com/company/nrwl)
-- [Our Youtube channel](https://www.youtube.com/@nxdevtools)
-- [Our blog](https://nx.dev/blog?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+*   **React:** A JavaScript library for building user interfaces.
+*   **Vite:** A build tool that aims to provide a faster and leaner development experience for modern web projects.
+*   **Nx:** A next-generation build system with first-class monorepo support and powerful integrations.
+*   **React Router:** For declarative routing in React applications.
+*   **React Hook Form:** Performant, flexible and extensible forms with easy-to-use validation.
+*   **Zod:** A TypeScript-first schema declaration and validation library.
+*   **Tailwind CSS:** A utility-first CSS framework for rapid UI development.
+*   **@hello-pangea/dnd:** For drag-and-drop functionality.
+*   **jsPDF:** A library to generate PDFs in JavaScript.
