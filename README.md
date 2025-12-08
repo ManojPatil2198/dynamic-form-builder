@@ -59,26 +59,3 @@ To get a local copy up and running, follow these simple steps.
 *   **@hello-pangea/dnd:** For drag-and-drop functionality.
 *   **jsPDF:** A library to generate PDFs in JavaScript.
 
-Folder structure-
-src/
- ├── app/
- │   ├── pages/
- │   │   ├── FormBuilderPage.tsx
- │   │   ├── FormPreviewPage.tsx
- │   │   ├── EditSubmissionPage.tsx
- │   │   └── ViewPage.tsx
- │   ├── context/
- │   │   └── FormBuilderContext.tsx
- │   ├── components/
- │   │   ├── form-builder/
- │   │   │   ├── Canvas.tsx
- │   │   │   ├── SectionPanel.tsx
- │   │   │   ├── FieldPanel.tsx
- │   │   └── common/
- │   │       └── Navbar.tsx
- │   ├── utils/
- │   │   ├── pdfUtils.ts
- │   │   ├── generateZodSchema.ts
- │   │   └── validationUtils.ts
- │   └── types/
- │       └── form.ts
