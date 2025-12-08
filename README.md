@@ -1,3 +1,4 @@
+
 # Dynamic Form Builder
 
 This project is a dynamic form builder application that allows users to create, preview, and manage forms with a drag-and-drop interface.
@@ -5,30 +6,10 @@ This project is a dynamic form builder application that allows users to create, 
 ## Features
 
 *   **Drag-and-Drop Form Building:** Easily create forms by dragging and dropping different field types onto the canvas.
-*   **Section and Row Management:** Organize your form with sections and rows. Reorder them with drag-and-drop.
-*   **Field Configuration:** Customize each field's label, placeholder, type, size, and validation rules.
 *   **Form Preview:** Preview the created form before saving.
 *   **Form Validation:** Utilizes `zod` for robust form validation.
-*   **Submission History:** View, edit, and delete previous form submissions.
 *   **PDF Export:** Export forms as PDF documents.
 *   **Routing:** Uses `react-router-dom` for navigating between different pages.
-
-## Components
-
-### Core Components
-
-*   **`FormBuilderPage`**: The main page for building and managing forms.
-*   **`FormPreviewPage`**: Displays a preview of the form with validation.
-*   **`EditSubmissionPage`**: Allows users to view, edit, and delete form submissions.
-*   **`ViewPage`**: A read-only view of the form with the latest submission data.
-*   **`EditModePage`**: A page for editing the form with the latest submission data pre-filled.
-
-### Form Builder Components
-
-*   **`Canvas`**: The main area where the user builds the form using drag-and-drop.
-*   **`FieldPanel`**: A configuration panel for the selected field.
-*   **`SectionPanel`**: A panel for adding, deleting, and reordering sections.
-*   **`Navbar`**: The navigation bar at the top of the page.
 
 ## Getting Started
 
@@ -42,7 +23,7 @@ To get a local copy up and running, follow these simple steps.
 
 1.  Clone the repo
     ```sh
-    git clone https://your-repository-url.com
+    git clone https://github.com/ManojPatil2198/dynamic-form-builder.git
     ```
 2.  Navigate to the `frontend` directory
     ```sh
@@ -58,8 +39,12 @@ To get a local copy up and running, follow these simple steps.
 1.  Navigate to the `frontend` directory.
 2.  Run the development server:
     ```sh
-    npm run dev
-    ```
+     nx serve dynamic-form-builder
+     ```
+     or
+     npx nx serve dynamic-form-builder
+
+
     This will start the application on `http://localhost:4200`.
 
 ## Technologies Used
@@ -73,3 +58,27 @@ To get a local copy up and running, follow these simple steps.
 *   **Tailwind CSS:** A utility-first CSS framework for rapid UI development.
 *   **@hello-pangea/dnd:** For drag-and-drop functionality.
 *   **jsPDF:** A library to generate PDFs in JavaScript.
+
+Folder structure-
+src/
+ ├── app/
+ │   ├── pages/
+ │   │   ├── FormBuilderPage.tsx
+ │   │   ├── FormPreviewPage.tsx
+ │   │   ├── EditSubmissionPage.tsx
+ │   │   └── ViewPage.tsx
+ │   ├── context/
+ │   │   └── FormBuilderContext.tsx
+ │   ├── components/
+ │   │   ├── form-builder/
+ │   │   │   ├── Canvas.tsx
+ │   │   │   ├── SectionPanel.tsx
+ │   │   │   ├── FieldPanel.tsx
+ │   │   └── common/
+ │   │       └── Navbar.tsx
+ │   ├── utils/
+ │   │   ├── pdfUtils.ts
+ │   │   ├── generateZodSchema.ts
+ │   │   └── validationUtils.ts
+ │   └── types/
+ │       └── form.ts
